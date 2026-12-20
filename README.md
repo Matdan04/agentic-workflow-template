@@ -36,7 +36,7 @@ npm run session -- read first-task
 
 The save returns a revision. Use that value in place of REV in `npm run session -- clear first-task REV` when finished. Checkpoints stay local. See [recovery](.agents/skills/project-mode/recovery.md) before resuming work.
 
-Run `npm run status:check` for document checks alone. The [GitHub workflow](.github/workflows/workflow-checks.yml) runs the full helper suite on pull requests and pushes to main. Add application checks separately.
+Run `npm run status:check` for document checks alone. Run `npm test` locally for the full helper suite. Add application checks separately.
 
 ## Optional integrations
 

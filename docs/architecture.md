@@ -39,6 +39,6 @@ flowchart TD
 
 ## Adapt to another stack
 
-Keep the workflow tools in this repository or merge their npm scripts and dev dependency into the application's package. Add product commands separately. Configure issue tracking, CI providers, browser coverage, deployment environments and authorization rules in PROJECT.md. Enable only integrations you can verify. The included GitHub Action exercises the workflow tools only.
+Keep the workflow tools in this repository or merge their npm scripts and dev dependency into the application's package. Add product commands separately. Configure issue tracking, CI providers, browser coverage, deployment environments and authorization rules in PROJECT.md. Enable only integrations you can verify. Checks run locally by default.
 
 For parallel work, use [local coordination](../LOCAL_COORDINATION.md). Where agent delegation is available and authorized, give each worker a goal, allowed files, prohibited operations and expected evidence. Assign browser checks to an operator with the intended session. Verify account, environment and role before interacting. The main agent resolves conflicts and verifies the integrated result.

@@ -14,4 +14,4 @@ Read only the matching guide. Reuse evidence in context. Never limit mandatory r
 - [Code and test decisions](quality.md) for types, validation, retries, concurrent writes or test design.
 - [Investigation](investigation.md) for unresolved questions.
 - [Subtract Before You Add](../../pstack/skills/principle-subtract-before-you-add/SKILL.md) for duplicated logic or [Minimize Reader Load](../../pstack/skills/principle-minimize-reader-load/SKILL.md) for hidden state or wrappers. Preserve safeguards.
-- [Watch CI](watch.md) on the exact candidate.
+- If the project adds CI, [watch CI](watch.md) on the exact candidate.
