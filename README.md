@@ -22,6 +22,24 @@ Give a coding agent a project brief, a way to choose the right amount of process
 | [Task](docs/templates/task.md) · [Decision](docs/templates/decision.md) · [Evidence](docs/templates/evidence.md) | Durable records when a task needs them |
 | [Issue template](.github/ISSUE_TEMPLATE/task.md) | Acceptance criteria in GitHub Issues |
 
-No package installation, tracker, cloud service or model subscription is required for these files. Agents without skill discovery can read the linked instructions directly.
+## Run the workflow tools
 
-Run `node scripts/check-workflow.mjs` with Node.js 22+ from the root to check the starter files and relative Markdown links. This checks the workflow documentation only. Add your own application checks in PROJECT.md.
+Read the [architecture map](docs/architecture.md) for the delivery flow, scope register, review process and skill selection. Git, Node.js 22+ and npm are sufficient. TypeScript is a development dependency used for source navigation.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run session -- read first-task
+npm run session -- save first-task new plan "Define acceptance criteria" PROJECT.md
+npm run session -- read first-task
+```
+
+The save returns a revision. Use that value in place of REV in `npm run session -- clear first-task REV` when finished. Checkpoints stay local. See [recovery](.agents/skills/project-mode/recovery.md) before resuming work.
+
+Run `npm run status:check` for document checks alone. The [GitHub workflow](.github/workflows/workflow-checks.yml) runs the full helper suite on pull requests and pushes to main. Add application checks separately.
+
+## Optional integrations
+
+- [OpenAI Docs](.agents/skills/openai-docs/SKILL.md) includes its upstream [license](.agents/skills/openai-docs/LICENSE.txt) and reference helpers. Use it for projects that integrate OpenAI. The core workflow works offline after npm installation.
+- [Claude Code settings](examples/claude/settings.json) are opt-in. Review the scripts in [scripts/hooks](scripts/hooks) before merging the example into .claude/settings.json. One hook reminds the agent about verification. The other rejects Codex exec commands without stdin redirected from /dev/null. Omit the second if you pipe prompts over stdin.
+- For UI projects, fill in [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). The Impeccable installation and its machine-specific hooks are optional and excluded. Install the design skill separately if your project uses it.

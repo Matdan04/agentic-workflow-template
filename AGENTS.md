@@ -20,3 +20,9 @@ Access, money, personal data, approval decisions and audit records always use Fu
 - Enforce permissions at the trusted boundary for each read and write. Test denial as well as success. Keep related state changes and audit records atomic. Make retried side effects safe.
 - Use only authorized environments. Confirm scope before destructive work, external communications, publishing, merging or deploying.
 - Report what changed, checks and outcomes, open risks and the next unmet step. Never claim an unrun check passed.
+
+## Operating the workflow
+
+Use the [architecture map](docs/architecture.md) for ownership and the [verification recipe](docs/verify-recipe.md) for test selection. Check [coordination](LOCAL_COORDINATION.md) before concurrent work. Keep [scope](docs/scope/README.md), [decisions](docs/specs/README.md) and [reviews](docs/reviews/README.md) current for Full changes. Run `npm test` when changing the agent tools.
+
+For UI work read [product direction](PRODUCT.md) and [interface conventions](DESIGN.md) before implementation. For OpenAI integrations use the [documentation skill](.agents/skills/openai-docs/SKILL.md) when available.

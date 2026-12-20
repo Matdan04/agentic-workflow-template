@@ -1,0 +1,12 @@
+{
+  "name": "agentic-workflow-template",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node scripts/check-workflow.mjs && node scripts/check-project-context.mjs",
+    "status:check": "node scripts/check-workflow.mjs",
+    "session": "node scripts/project-session.mjs",
+    "context": "node scripts/project-context.mjs"
+  },
+  "devDependencies": { "typescript": "6.0.3" }
+}

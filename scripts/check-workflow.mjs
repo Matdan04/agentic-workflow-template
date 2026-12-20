@@ -1,7 +1,13 @@
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
 const files = [
+  'LOCAL_COORDINATION.md', 'docs/architecture.md', 'docs/verify-recipe.md',
+  'docs/scope/README.md', 'docs/specs/README.md', 'docs/reviews/README.md',
+  ...['context','investigation','navigation','quality','recovery','watch']
+    .map(name => `.agents/skills/project-mode/${name}.md`),
+  ...readdirSync('.agents/pstack/skills').filter(name => !name.startsWith('.'))
+    .map(name => `.agents/pstack/skills/${name}/SKILL.md`),
   'README.md', 'PROJECT.md', 'AGENTS.md', '.agents/skills/project-mode/SKILL.md',
   '.github/ISSUE_TEMPLATE/task.md', '.github/pull_request_template.md',
   'docs/agent-workflow.md', 'docs/templates/task.md',
