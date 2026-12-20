@@ -1,0 +1,13 @@
+.DS_Store
+.diagnostics/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
