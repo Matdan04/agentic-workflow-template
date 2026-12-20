@@ -2,6 +2,7 @@ import { readdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
 const files = [
+  '.agents/skills/impeccable/SKILL.md', 'PRODUCT.md', 'DESIGN.md',
   'LOCAL_COORDINATION.md', 'docs/architecture.md', 'docs/verify-recipe.md',
   'docs/scope/README.md', 'docs/specs/README.md', 'docs/reviews/README.md',
   ...['context','investigation','navigation','quality','recovery','watch']

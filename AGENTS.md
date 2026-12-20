@@ -25,4 +25,4 @@ Access, money, personal data, approval decisions and audit records always use Fu
 
 Use the [architecture map](docs/architecture.md) for ownership and the [verification recipe](docs/verify-recipe.md) for test selection. Check [coordination](LOCAL_COORDINATION.md) before concurrent work. Keep [scope](docs/scope/README.md), [decisions](docs/specs/README.md) and [reviews](docs/reviews/README.md) current for Full changes. Run `npm test` when changing the agent tools.
 
-For UI work read [product direction](PRODUCT.md) and [interface conventions](DESIGN.md) before implementation. For OpenAI integrations use the [documentation skill](.agents/skills/openai-docs/SKILL.md) when available.
+For UI work use [Impeccable](.agents/skills/impeccable/SKILL.md) and read [product direction](PRODUCT.md) and [interface conventions](DESIGN.md) before implementation. For OpenAI integrations use the [documentation skill](.agents/skills/openai-docs/SKILL.md) when available.

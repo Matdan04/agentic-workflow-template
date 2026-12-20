@@ -18,6 +18,7 @@ Give a coding agent a project brief, a way to choose the right amount of process
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Day-to-day rules and risk levels |
 | [Workflow](docs/agent-workflow.md) | Planning, testing, independent review and repair |
+| [Impeccable](.agents/skills/impeccable/SKILL.md) | Design, review and refine interfaces |
 | [Project Mode](.agents/skills/project-mode/SKILL.md) | Longer work and resuming an interrupted task |
 | [Task](docs/templates/task.md) · [Decision](docs/templates/decision.md) · [Evidence](docs/templates/evidence.md) | Durable records when a task needs them |
 | [Issue template](.github/ISSUE_TEMPLATE/task.md) | Acceptance criteria in GitHub Issues |
@@ -38,8 +39,31 @@ The save returns a revision. Use that value in place of REV in `npm run session 
 
 Run `npm run status:check` for document checks alone. Run `npm test` locally for the full helper suite. Add application checks separately.
 
+## Design a UI with Impeccable
+
+[Impeccable 4.13.2](.agents/skills/impeccable/SKILL.md) is included in this repository. Open the project root in Codex and use `$impeccable` in a prompt. No separate skill installation is needed.
+
+1. Describe your users, primary task and voice in [PRODUCT.md](PRODUCT.md). Use `$impeccable init` if you want the agent to help write the brief.
+2. Record existing components, layout conventions and interaction rules in [DESIGN.md](DESIGN.md).
+3. Point the agent at a screen or source file. Replace the example paths with your own.
+
+| Goal | Example prompt |
+| --- | --- |
+| Review a screen | `$impeccable critique src/Home.tsx` |
+| Check accessibility, responsiveness and performance | `$impeccable audit src/Settings.tsx` |
+| Refine spacing, typography and states | `$impeccable polish src/Checkout.tsx` |
+
+To check which project context the skill sees, run this from the repository root.
+
+```sh
+.agents/skills/impeccable/scripts/impeccable context
+```
+
+On Windows without a POSIX shell, use the adjacent `impeccable.cmd` launcher. The first run may download a platform-specific engine and verify it against the bundled checksums. Automatic design hooks are off by default.
+
+The bundled [upstream skill](https://github.com/pbakaus/impeccable/tree/skill-v4.13.2) includes its [Apache 2.0 license](.agents/skills/impeccable/LICENSE) and [third-party notices](.agents/skills/impeccable/NOTICE.md).
+
 ## Optional integrations
 
 - [OpenAI Docs](.agents/skills/openai-docs/SKILL.md) includes its upstream [license](.agents/skills/openai-docs/LICENSE.txt) and reference helpers. Use it for projects that integrate OpenAI. The core workflow works offline after npm installation.
 - [Claude Code settings](examples/claude/settings.json) are opt-in. Review the scripts in [scripts/hooks](scripts/hooks) before merging the example into .claude/settings.json. One hook reminds the agent about verification. The other rejects Codex exec commands without stdin redirected from /dev/null. Omit the second if you pipe prompts over stdin.
-- For UI projects, fill in [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). The Impeccable installation and its machine-specific hooks are optional and excluded. Install the design skill separately if your project uses it.
